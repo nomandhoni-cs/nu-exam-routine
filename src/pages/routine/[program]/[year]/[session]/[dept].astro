@@ -107,6 +107,29 @@ const jsonLd = [
       },
     ],
   },
+  ...exams.map((exam) => ({
+    '@type': 'Event',
+    name: `${exam.title || dept.name} (${exam.code}) — ${routine.title}`,
+    startDate: `${exam.date}T${routine.examTime}:00${routine.timezoneOffset}`,
+    endDate: `${exam.date}T${String((parseInt(routine.examTime.split(':')[0], 10) + (routine.examDurationHours || 4)) % 24).padStart(2, '0')}:${routine.examTime.split(':')[1] || '00'}:00${routine.timezoneOffset}`,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: 'National University affiliated colleges, Bangladesh',
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'BD',
+      },
+    },
+    organizer: {
+      '@type': 'Organization',
+      name: 'National University, Bangladesh',
+      url: SITE.officialLinks.nuHome,
+    },
+    description: `${exam.title || dept.name} (${dept.name}, ${dept.group}) — ${routine.title}. Exam code: ${exam.code}. Time: ${routine.examTimeLabel} (${routine.timezone}).`,
+    url: canonical,
+  })),
 ];
 ---
 <BaseLayout

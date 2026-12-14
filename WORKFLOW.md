@@ -271,7 +271,7 @@ Set the production site URL via env when building if needed:
 SITE=https://your-domain.example npm run build
 ```
 
-Also update `public/robots.txt` sitemap URL if you use a custom domain.
+`robots.txt` is generated dynamically from the configured `SITE`/`site` URL, so no manual robots edit is needed when `SITE` is set correctly. Update `public/llms.txt` if you want the domain/reference there to match a custom domain.
 
 ---
 

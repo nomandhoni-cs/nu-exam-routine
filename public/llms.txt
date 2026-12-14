@@ -1,0 +1,26 @@
+# NU Exam Routine (National University Bangladesh)
+
+> Unofficial, student-friendly exam routine viewer for National University (NU), Bangladesh.
+> Covers Honours, Degree, and Masters routines by year/session/department.
+> Always verify with the official NU notice/PDF.
+
+## Official sources
+- National University: https://www.nu.ac.bd/
+- NU recent notices: https://www.nu.ac.bd/recent-notice.php
+
+## Site structure
+- Home: https://nu-exam-routine.perfect-prompt.app/
+- Routine page: /routine/{program}/{year}/{session}/
+- Department page (shareable): /routine/{program}/{year}/{session}/{department}/
+- Sitemap: /sitemap-index.xml
+
+## Current published routines
+- Honours 4th Year Examination 2025 (session 2025, exam code 2203)
+  - /routine/honours/4th-year/2025/
+  - 31 departments (BBA, BSS, BA, BSc)
+  - Source PDF: https://www.nu.ac.bd/uploads/2025/12/08/2203_4th_year_r.pdf
+
+## Data notes
+- Routine data is stored as JSON in src/data/routines/ and rendered to static HTML at build time.
+- Exam times are shown in Asia/Dhaka (UTC+6).
+- This site is unofficial. For final confirmation, use the official NU notice/PDF.

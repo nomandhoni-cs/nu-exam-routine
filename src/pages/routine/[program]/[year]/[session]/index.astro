@@ -93,6 +93,26 @@ const jsonLd = [
       },
     ],
   },
+  {
+    '@type': 'Event',
+    name: routine.title,
+    startDate: `${routine.startDate}T${routine.examTime}:00${routine.timezoneOffset}`,
+    endDate: `${routine.endDate}T${String((parseInt(routine.examTime.split(':')[0], 10) + (routine.examDurationHours || 4)) % 24).padStart(2, '0')}:${routine.examTime.split(':')[1] || '00'}:00${routine.timezoneOffset}`,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: 'National University affiliated colleges, Bangladesh',
+      address: { '@type': 'PostalAddress', addressCountry: 'BD' },
+    },
+    organizer: {
+      '@type': 'Organization',
+      name: 'National University, Bangladesh',
+      url: SITE.officialLinks.nuHome,
+    },
+    description: `${routine.title} (${routine.titleBn}). ${routine.departments.length} departments. Daily exam time: ${routine.examTimeLabel} (${routine.timezone}).`,
+    url: canonical,
+  },
 ];
 ---
 <BaseLayout

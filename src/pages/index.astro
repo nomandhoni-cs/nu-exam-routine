@@ -175,7 +175,7 @@ const jsonLd = [
               <p class="routine-card-kicker">{r.programLabel} · {r.yearLabel}</p>
               <h3 class="routine-card-title">{r.title}</h3>
             </div>
-            <span class={`routine-card-badge${r.status === 'published' ? '' : ' muted'}`}>{r.status === 'published' ? 'Live' : r.status}</span>
+            <span class={`routine-card-badge${r.status === 'published' ? '' : ' muted'}`}>{r.status === 'published' ? 'Published' : r.status}</span>
           </div>
           <div class="routine-card-meta">
             <span><strong>{r.departments.length}</strong> departments</span>
@@ -214,9 +214,9 @@ const jsonLd = [
     <div class="catalog-section" style="padding-top:0;">
       <div class="catalog-head">
         <div>
-          <p class="featured-label">Featured routine</p>
+          <p class="featured-label">Latest published routine</p>
           <h2 class="catalog-title">{featured.title}</h2>
-          <p class="catalog-sub">The most relevant routine right now. Use the selector below to find your department.</p>
+          <p class="catalog-sub">Latest routine on this site. Use the selector below to find your department, or open the full page for a shareable link.</p>
         </div>
         <a class="btn btn-ghost" href={getRoutinePath(featured)}>
           <span>Open full page</span>

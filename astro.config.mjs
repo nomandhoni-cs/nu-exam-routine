@@ -1,6 +1,30 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+// Build a map of routine URL path -> lastUpdated for sitemap lastmod.
+function loadRoutineLastmod() {
+  const dir = join(process.cwd(), 'src/data/routines');
+  const map = new Map();
+  try {
+    for (const file of readdirSync(dir)) {
+      if (!file.endsWith('.json')) continue;
+      const data = JSON.parse(readFileSync(join(dir, file), 'utf-8'));
+      const base = `/routine/${data.program}/${data.year}/${data.session}/`;
+      const lastmod = data.lastUpdated || undefined;
+      map.set(base, lastmod);
+      for (const dept of data.departments || []) {
+        map.set(`${base}${dept.id}/`, lastmod);
+      }
+    }
+  } catch {
+    // ignore - sitemap will just omit lastmod
+  }
+  return map;
+}
+const routineLastmod = loadRoutineLastmod();
 
 // https://astro.build/config
 export default defineConfig({
@@ -22,6 +46,22 @@ export default defineConfig({
       },
       // Filter out internal/draft pages if any are added later.
       filter: (page) => !page.includes('/draft/'),
+      serialize(item) {
+        try {
+          const path = new URL(item.url).pathname;
+          const lastmod = routineLastmod.get(path);
+          if (lastmod) {
+            item.lastmod = new Date(lastmod + 'T00:00:00+06:00');
+          } else if (path === '/') {
+            // Home page: use the most recent routine update.
+            const dates = [...routineLastmod.values()].filter(Boolean).sort().reverse();
+            if (dates[0]) item.lastmod = new Date(dates[0] + 'T00:00:00+06:00');
+          }
+        } catch {
+          // leave item unchanged
+        }
+        return item;
+      },
     }),
   ],
 
