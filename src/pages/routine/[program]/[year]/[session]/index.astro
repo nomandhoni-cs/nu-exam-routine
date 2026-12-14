@@ -1,0 +1,121 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import PromoBar from '@/components/PromoBar.astro';
+import RoutineView from '@/components/RoutineView.astro';
+import { SITE } from '@/data/site';
+import { allRoutines, getRoutinePath, getRoutineOgPath, routineDateRangeLabel, getRoutineKeywords, getDefaultDept } from '@/lib/routines';
+import type { Routine } from '@/data/types';
+
+export function getStaticPaths() {
+  return allRoutines.map((routine) => ({
+    params: {
+      program: routine.program,
+      year: routine.year,
+      session: routine.session,
+    },
+    props: { routine },
+  }));
+}
+
+interface Props { routine: Routine }
+const { routine } = Astro.props;
+
+const defaultDept = getDefaultDept(routine);
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || SITE.url;
+const canonical = new URL(getRoutinePath(routine), siteUrl).toString();
+
+const title = `${routine.title} — National University Exam Routine Bangladesh`;
+const description = `${routine.title} (${routineDateRangeLabel(routine)}). See department-wise exam dates, live countdown, and shareable routine links for ${routine.departments.length} departments. ${routine.titleBn}।`;
+const keywords = getRoutineKeywords(routine);
+const ogImage = getRoutineOgPath(routine);
+
+const jsonLd = [
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    name: SITE.name,
+    url: `${siteUrl}/`,
+    inLanguage: ['en', 'bn'],
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: ['en', 'bn'],
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@type': 'Thing', name: routine.title },
+    dateModified: routine.lastUpdated,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: `${routine.programLabel} ${routine.yearLabel}`, item: canonical },
+      { '@type': 'ListItem', position: 3, name: routine.session, item: canonical },
+    ],
+  },
+  {
+    '@type': 'ItemList',
+    name: `${routine.title} departments`,
+    itemListElement: routine.departments.map((d, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: d.name,
+      url: new URL(getRoutinePath(routine) + d.id + '/', siteUrl).toString(),
+    })),
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `When does the ${routine.title} start?`,
+        acceptedAnswer: { '@type': 'Answer', text: `The ${routine.title} starts on ${routine.startDate}. Exams are held daily at ${routine.examTimeLabel} (Bangladesh time, UTC+6).` },
+      },
+      {
+        '@type': 'Question',
+        name: `What is the exam time for ${routine.title}?`,
+        acceptedAnswer: { '@type': 'Answer', text: `The exam starts at ${routine.examTimeLabel} every day. The exam duration is mentioned on the question paper.` },
+      },
+      {
+        '@type': 'Question',
+        name: `Which departments are included in ${routine.title}?`,
+        acceptedAnswer: { '@type': 'Answer', text: `This routine covers ${routine.departments.length} departments: ${routine.departments.map(d => d.name).join(', ')}.` },
+      },
+      {
+        '@type': 'Question',
+        name: `${routine.titleBn} কবে শুরু?`,
+        acceptedAnswer: { '@type': 'Answer', text: `${routine.titleBn} শুরু ${routine.startDate} তারিখে, প্রতিদিন ${routine.examTimeLabel} (বাংলাদেশ সময়)।` },
+      },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical={canonical}
+  ogImage={ogImage}
+  ogImageAlt={`${routine.title} - NU exam routine Bangladesh`}
+  jsonLd={jsonLd}
+>
+  <SiteHeader />
+  <main id="main-content">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href={getRoutinePath(routine)}>{routine.programLabel} {routine.yearLabel}</a></li>
+        <li><span aria-current="page">{routine.session}</span></li>
+      </ol>
+    </nav>
+
+    <RoutineView routine={routine} selectedDeptId={defaultDept.id} pageKind="routine" />
+  </main>
+  <SiteFooter routine={routine} />
+  <PromoBar />
+</BaseLayout>

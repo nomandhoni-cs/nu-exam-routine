@@ -1,0 +1,50 @@
+---
+import { SITE } from '@/data/site';
+import type { Routine } from '@/data/types';
+import { routineDateRangeLabel } from '@/lib/routines';
+
+interface Props {
+  routine?: Routine;
+}
+const { routine } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="footer-left">
+    <p class="footer-brand">NU Exam Routine</p>
+    <p class="footer-note">
+      Unofficial, student-friendly view of National University of Bangladesh exam routines.
+      Always verify dates, times, and instructions with the official NU notice/PDF.
+      <span lang="bn">এটি একটি অনানুষ্ঠানিক পেজ। চূড়ান্ত তথ্যের জন্য জাতীয় বিশ্ববিদ্যালয়ের অফিসিয়াল নোটিশ দেখুন।</span>
+    </p>
+    <div class="footer-links" aria-label="Useful links">
+      <a href="/">Home</a>
+      <a href={SITE.officialLinks.nuHome} target="_blank" rel="noopener noreferrer">NU Official</a>
+      <a href={SITE.officialLinks.nuNotices} target="_blank" rel="noopener noreferrer">NU Notices</a>
+      <a href={SITE.repo.url} target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-right">
+    {routine ? (
+      <>
+        <span class="footer-badge">Starts: {routineDateRangeLabel(routine).split(' – ')[0]}</span>
+        <span class="footer-badge">Time: {routine.examTimeLabel} (BD)</span>
+        <span class="footer-badge">Session: {routine.session}</span>
+      </>
+    ) : (
+      <>
+        <span class="footer-badge">National University Bangladesh</span>
+        <span class="footer-badge">জাতীয় বিশ্ববিদ্যালয়</span>
+      </>
+    )}
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p class="footer-credit">
+    <span>&copy; {year} {SITE.name}. Unofficial resource.</span>
+    <span class="footer-credit-sep" aria-hidden="true">&middot;</span>
+    <span>Data source: <a href={SITE.officialLinks.nuNotices} target="_blank" rel="noopener noreferrer">nu.ac.bd</a></span>
+    <span class="footer-credit-sep" aria-hidden="true">&middot;</span>
+    <span>Built by <a href={SITE.author.url} target="_blank" rel="noopener noreferrer">{SITE.author.name}</a></span>
+  </p>
+</div>

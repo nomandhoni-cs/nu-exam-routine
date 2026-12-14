@@ -1,0 +1,1888 @@
+{
+  "id": "honours-4th-year-2025",
+  "program": "honours",
+  "programLabel": "Honours",
+  "programLabelBn": "অনার্স",
+  "year": "4th-year",
+  "yearLabel": "4th Year",
+  "yearLabelBn": "৪র্থ বর্ষ",
+  "session": "2025",
+  "title": "Honours 4th Year Examination 2025",
+  "titleBn": "অনার্স ৪র্থ বর্ষ পরীক্ষা ২০২৫",
+  "status": "published",
+  "examType": "regular",
+  "examSystem": "yearly",
+  "startDate": "2027-01-10",
+  "endDate": "2027-02-11",
+  "examTime": "13:00",
+  "examTimeLabel": "1:00 PM",
+  "timezone": "Asia/Dhaka",
+  "timezoneOffset": "+06:00",
+  "examDurationHours": 4,
+  "examCode": "2203",
+  "sources": [
+    {
+      "label": "National University official notice (Honours 4th Year Routine 2025, exam code 2203)",
+      "url": "https://www.nu.ac.bd/uploads/2025/12/08/2203_4th_year_r.pdf"
+    },
+    {
+      "label": "National University recent notices",
+      "url": "https://www.nu.ac.bd/recent-notice.php"
+    }
+  ],
+  "lastUpdated": "2026-12-14",
+  "notes": [
+    {
+      "text": "Exam time is 1:00 PM daily (Bangladesh time, UTC+6). The exam duration is mentioned on the question paper.",
+      "textBn": "প্রতিদিন দুপুর ১:০০টায় পরীক্ষা শুরু (বাংলাদেশ সময়, UTC+6)। পরীক্ষার সময়কাল প্রশ্নপত্রে উল্লেখ থাকবে।"
+    },
+    {
+      "text": "Exam code: 2203. Practical exam dates will be announced later (per official notice).",
+      "textBn": "পরীক্ষা কোড: ২২০৩। ব্যবহারিক পরীক্ষার তারিখ পরে জানানো হবে (অফিসিয়াল নোটিশ অনুযায়ী)।"
+    },
+    {
+      "text": "Data source: official NU routine PDF (2203_4th_year_r.pdf). Subject names are included where verified from NU syllabus references; otherwise the department name is shown.",
+      "textBn": "তথ্যের উৎস: জাতীয় বিশ্ববিদ্যালয়ের অফিসিয়াল রুটিন PDF (2203_4th_year_r.pdf)। যাচাইকৃত সিলেবাস সূত্র থেকে বিষয়ের নাম যোগ করা হয়েছে; বাকিগুলোর ক্ষেত্রে ডিপার্টমেন্টের নাম দেখানো হয়েছে।"
+    }
+  ],
+  "groups": [
+    "BBA",
+    "BSS",
+    "BA",
+    "BSc"
+  ],
+  "departments": [
+    {
+      "id": "bangla",
+      "name": "Bangla",
+      "nameBn": "বাংলা",
+      "group": "BA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "241001",
+          "title": "History of Bangla Literature-III (1947-2000)",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "241003",
+          "title": "Bangla Novel-III",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "241005",
+          "title": "Western Literary Theories and Methods of Literary Criticism",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "241007",
+          "title": "Bangla Drama-II",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "241009",
+          "title": "Classical Literature (Translated)",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "241011",
+          "title": "Bangla Short Stories-II",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "241013",
+          "title": "Bangla Poetry-III",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "241015",
+          "title": "Phonetics and Linguistics",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "241017",
+          "title": "Literature on Bangladesh Liberation War",
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "nameBn": "ইংরেজি",
+      "group": "BA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "241101",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "241103",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "241105",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "241107",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "241109",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "241111",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "241113",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "241115",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "241117/241119",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "arabic",
+      "name": "Arabic",
+      "nameBn": "আরবি",
+      "group": "BA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "241201",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "241203",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "241205",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "241207",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "241209",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "241211",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "241213",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "241215",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "241217",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "sanskrit",
+      "name": "Sanskrit",
+      "nameBn": "সংস্কৃত",
+      "group": "BA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "241301",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "241303",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "241305",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "241307",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "241309",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "241311",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "241313",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "241315",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "241317",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "nameBn": "ইতিহাস",
+      "group": "BA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "241501",
+          "title": "History of South Asia, 1857-1947",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "241503",
+          "title": "History of Bengal, 1905-1947",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "241505",
+          "title": "Constitutional History of British India, 1773-1947",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "241507",
+          "title": "West Asia in Modern Times (up to 1945)",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "241509",
+          "title": "History of Russia and Soviet Union (up to 1945)",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "241511",
+          "title": "History of United States, 1861-1945",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "241513",
+          "title": "History of Europe, 1815-1939",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "241515",
+          "title": "Bangladesh: National Culture and Heritage",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "241517",
+          "title": "History of Resistance Movements and Subalterns (Selected Topics)",
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "islamic-history-culture",
+      "name": "Islamic History & Culture",
+      "nameBn": "ইসলামের ইতিহাস ও সংস্কৃতি",
+      "group": "BA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "241601",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "241603",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "241605",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "241607",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "241609",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "241611",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "241613",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "241615",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "241617",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "philosophy",
+      "name": "Philosophy",
+      "nameBn": "দর্শন",
+      "group": "BA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "241701",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "241703",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "241705",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "241707",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "241709",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "241711",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "241713",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "241715",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "241717",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "islamic-studies",
+      "name": "Islamic Studies",
+      "nameBn": "ইসলামী শিক্ষা",
+      "group": "BA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "241801",
+          "title": "Sayings of the Holy Prophet (SM.) in Practical Life",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "241803",
+          "title": "Principles and History of Hadith Literature",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "241805",
+          "title": "Principles and History of Islamic Jurisprudence",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "241807",
+          "title": "Political System in Islam",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "241809",
+          "title": "Study of Major Religions of the World",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "241811",
+          "title": "Banking and Insurance in Islam",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "241813",
+          "title": "Muslims' Contribution to Science & Technology",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "241815",
+          "title": "Islamic Civilization",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "241817",
+          "title": "Human Rights in Islam",
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "library-information-science",
+      "name": "Library & Information Science",
+      "nameBn": "গ্রন্থাগার ও তথ্য বিজ্ঞান",
+      "group": "BA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "243801",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "243803",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "243805",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "243807",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "243809",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "243811",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "243813",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Music",
+      "nameBn": "সঙ্গীত",
+      "group": "BA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "244501",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "244503",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "244505/244517/244529/244541/244553",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "244507/244519/244531/244543/244555",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "political-science",
+      "name": "Political Science",
+      "nameBn": "রাষ্ট্রবিজ্ঞান",
+      "group": "BSS",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "241901",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "241903",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "241905",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "241907",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "241909",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "241911",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "241913",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "241915",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "241917",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "sociology",
+      "name": "Sociology",
+      "nameBn": "সমাজবিজ্ঞান",
+      "group": "BSS",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "242001",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "242003",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "242005",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "242007",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "242009",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "242011",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "242013",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "242015",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "242017",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "social-work",
+      "name": "Social Work",
+      "nameBn": "সমাজকর্ম",
+      "group": "BSS",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "242101",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "242103",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "242105",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "242107",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "242109",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "242111",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "242113",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "242115",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "242117",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "economics",
+      "name": "Economics",
+      "nameBn": "অর্থনীতি",
+      "group": "BSS",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "242201",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "242203",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "242205",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "242207",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "242209",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "242211",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "242213",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "242215",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "242217",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-09",
+          "code": "242219",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-11",
+          "code": "242221",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "nameBn": "মার্কেটিং",
+      "group": "BBA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "242301",
+          "title": "Marketing Management",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "242303",
+          "title": "Human Resource Management",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "242305",
+          "title": "International Business",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "242307",
+          "title": "Consumer Behavior",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "242309",
+          "title": "Sales Management",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "242311",
+          "title": "Brand Management",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "242313",
+          "title": "Entrepreneurship Development",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "242315",
+          "title": "Bangladesh Economics",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "242317",
+          "title": "Marketing Research",
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "finance-banking",
+      "name": "Finance & Banking",
+      "nameBn": "ফিন্যান্স এন্ড ব্যাংকিং",
+      "group": "BBA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "242401",
+          "title": "International Trade and Finance",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "242403",
+          "title": "Public Finance and Taxation",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "242405",
+          "title": "Financial Market and Institutions",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "242407",
+          "title": "Comparative Financial System",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "242409",
+          "title": "Human Resource Management",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "242411",
+          "title": "Business Research Methodology",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "242413",
+          "title": "SME and Micro Finance",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "242415",
+          "title": "E-Banking & E-Commerce",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "242417",
+          "title": "Central Banking",
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "accounting",
+      "name": "Accounting",
+      "nameBn": "হিসাববিজ্ঞান",
+      "group": "BBA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "242501",
+          "title": "Accounting Theory",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "242503",
+          "title": "Advanced Auditing & Professional Ethics",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "242505",
+          "title": "Accounting Information Systems",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "242507",
+          "title": "Organizational Behavior",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "242509",
+          "title": "Corporate Law and Practices",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "242511",
+          "title": "Working Capital Management & Financial Statement Analysis",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "242513",
+          "title": "Advanced Accounting - II",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "242515",
+          "title": "Investment Analysis & Portfolio Management",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "242517",
+          "title": "Research Methodology",
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "management",
+      "name": "Management",
+      "nameBn": "ব্যবস্থাপনা",
+      "group": "BBA",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "242601",
+          "title": "Bank Management",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "242603",
+          "title": "Financial Management",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "242605",
+          "title": "Supply Chain Management",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "242607",
+          "title": "Industrial Relations",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "242609",
+          "title": "Project Management",
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "242611",
+          "title": "International Trade",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "242613",
+          "title": "Investment Management",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "242615",
+          "title": "Bangladesh Economy",
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "242617",
+          "title": "Entrepreneurship",
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "name": "Physics",
+      "nameBn": "পদার্থবিজ্ঞান",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "242701",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "242703",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "242705",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "242707",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "242709",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "242711",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "242713",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "242715",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "nameBn": "রসায়ন",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "242801",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "242803",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "242805",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "242807",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "242809",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "242811",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "242813",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "242815",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "biochemistry-molecular-biology",
+      "name": "Biochemistry & Molecular Biology",
+      "nameBn": "প্রাণ-রসায়ন ও আণবিক জীববিজ্ঞান",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "242901",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "242903",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "242905",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "242907",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "242909",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "242911",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "242913",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "242915",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "botany",
+      "name": "Botany",
+      "nameBn": "উদ্ভিদবিজ্ঞান",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "243001",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "243003",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "243005",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "243007",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "243009",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "243011",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "243013",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "243015",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "zoology",
+      "name": "Zoology",
+      "nameBn": "প্রাণিবিদ্যা",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "243101",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "243103",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "243105",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "243107",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "243109",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "243111",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "243113",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "243115",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "geography-environment",
+      "name": "Geography & Environment",
+      "nameBn": "ভূগোল ও পরিবেশ",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "243201",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "243203",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "243205",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "243207",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "243209",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "243211",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "243213",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "243215",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "soil-science",
+      "name": "Soil Science",
+      "nameBn": "মৃত্তিকা বিজ্ঞান",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "243301",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "243303",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "243305",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "243307",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "243309",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "243311",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "243313",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "243315",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "psychology",
+      "name": "Psychology",
+      "nameBn": "মনোবিজ্ঞান",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "243401",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "243403",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "243405",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "243407",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "243409",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "243411",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "243413",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "243415",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "home-economics",
+      "name": "Home Economics",
+      "nameBn": "গার্হস্থ্য অর্থনীতি",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "243501",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "243503",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "243505",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "243507",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "243509",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "243511",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "243513",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "243515",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "statistics",
+      "name": "Statistics",
+      "nameBn": "পরিসংখ্যান",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "243601",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "243603",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "243605",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "243607",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "243609",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "243611",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "243613",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "243615",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "nameBn": "গণিত",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "243701",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "243703",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "243705",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "243707",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "243709",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "243711",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "243713",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "243715",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "243717",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "anthropology",
+      "name": "Anthropology",
+      "nameBn": "নৃ-বিজ্ঞান",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "244001",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "244003",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "244005",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "244007",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "244009",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "244011",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "244013",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "244015",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "244017",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    },
+    {
+      "id": "environmental-science",
+      "name": "Environmental Science",
+      "nameBn": "পরিবেশ বিজ্ঞান",
+      "group": "BSc",
+      "exams": [
+        {
+          "date": "2027-01-10",
+          "code": "244401",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-13",
+          "code": "244403",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-17",
+          "code": "244405",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-20",
+          "code": "244407",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-25",
+          "code": "244409",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-01-28",
+          "code": "244411",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-01",
+          "code": "244413",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-04",
+          "code": "244415",
+          "title": null,
+          "titleBn": null
+        },
+        {
+          "date": "2027-02-07",
+          "code": "244417",
+          "title": null,
+          "titleBn": null
+        }
+      ]
+    }
+  ]
+}

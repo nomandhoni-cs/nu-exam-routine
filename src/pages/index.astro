@@ -1,0 +1,234 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import PromoBar from '@/components/PromoBar.astro';
+import RoutineView from '@/components/RoutineView.astro';
+import { SITE } from '@/data/site';
+import { publishedRoutines, getFeaturedRoutine, getRoutinePath, routineDateRangeLabel, getRoutineOgPath } from '@/lib/routines';
+
+const featured = getFeaturedRoutine();
+const routines = publishedRoutines;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || SITE.url;
+const title = 'NU Exam Routine — National University Bangladesh (Honours, Degree, Masters)';
+const description = 'National University exam routine Bangladesh (NU exam routine) — find Honours, Degree, and Masters exam routines with live countdown, department-wise schedule, and shareable links. জাতীয় বিশ্ববিদ্যালয়ের পরীক্ষার রুটিন দেখুন।';
+const keywords = [
+  'NU exam routine',
+  'NU exam routine 2026',
+  'National University exam routine Bangladesh',
+  'National University exam routine',
+  'NU routine',
+  'NU honours exam routine',
+  'NU degree exam routine',
+  'NU masters exam routine',
+  'জাতীয় বিশ্ববিদ্যালয়ের পরীক্ষার রুটিন',
+  'জাতীয় বিশ্ববিদ্যালয় রুটিন',
+  'এনইউ রুটিন',
+  'NU Honours 4th Year Exam Routine 2025',
+  'Honours 4th year routine',
+  'NU 4th year routine 2025',
+  'জাতীয় বিশ্ববিদ্যালয় ৪র্থ বর্ষ পরীক্ষার রুটিন',
+].join(', ');
+
+const jsonLd = [
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    name: SITE.name,
+    alternateName: [SITE.fullName, SITE.fullNameBn, 'NU Routine'],
+    url: `${siteUrl}/`,
+    inLanguage: ['en', 'bn'],
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: `${siteUrl}/`,
+    },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${siteUrl}/#webpage`,
+    url: `${siteUrl}/`,
+    name: title,
+    description,
+    inLanguage: ['en', 'bn'],
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: {
+      '@type': 'Thing',
+      name: 'National University Bangladesh exam routines',
+      alternateName: 'জাতীয় বিশ্ববিদ্যালয়ের পরীক্ষার রুটিন',
+    },
+  },
+  {
+    '@type': 'ItemList',
+    name: 'National University exam routines',
+    itemListElement: routines.map((r, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: r.title,
+      url: new URL(getRoutinePath(r), siteUrl).toString(),
+    })),
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Where can I find the National University exam routine?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'You can find National University (NU) exam routines on this page by program, year, and session. Select your department to see the exact exam dates and a live countdown. Always confirm with the official notice at nu.ac.bd.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Which NU routines are available here?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `This site currently lists ${routines.length} published routine(s), including ${routines.map(r => r.title).join(', ')}. More Honours, Degree, and Masters routines can be added as official notices are published.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'জাতীয় বিশ্ববিদ্যালয়ের পরীক্ষার রুটিন কোথায় পাব?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'এই ওয়েবসাইটে জাতীয় বিশ্ববিদ্যালয়ের অনার্স, ডিগ্রি ও মাস্টার্স পরীক্ষার রুটিন ডিপার্টমেন্ট অনুযায়ী দেখা যায়। অফিসিয়াল নোটিশের জন্য nu.ac.bd দেখুন।',
+        },
+      },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  ogImage={getRoutineOgPath(featured)}
+  ogImageAlt="NU Exam Routine - National University Bangladesh exam routine with countdown"
+  jsonLd={jsonLd}
+>
+  <SiteHeader />
+
+  <main id="main-content">
+  <div class="home-hero">
+    <div class="home-hero-inner">
+      <div>
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>National University Bangladesh</span>
+        </p>
+        <p class="eyebrow-bn" lang="bn">জাতীয় বিশ্ববিদ্যালয়, বাংলাদেশ</p>
+        <h1>NU Exam Routine <span class="hl">Bangladesh</span></h1>
+        <p class="hero-sub">
+          Find your National University exam routine by program, year, and department. Live countdown, shareable department links, and the official notice source — all in one place.
+          <span lang="bn" style="display:block;margin-top:8px;color:#5A5A52;font-size:14px;">জাতীয় বিশ্ববিদ্যালয়ের অনার্স, ডিগ্রি ও মাস্টার্স পরীক্ষার রুটিন — ডিপার্টমেন্ট অনুযায়ী দেখুন, লিংক কপি করে শেয়ার করুন।</span>
+        </p>
+        <div class="hero-meta-row">
+          <span class="meta-tag accent">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            <span>Live countdown</span>
+          </span>
+          <span class="meta-tag">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Department-wise</span>
+          </span>
+          <span class="meta-tag">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.66 0l3.54-3.54a4 4 0 0 0-5.66-5.66l-1.41 1.41" stroke="currentColor" stroke-width="1.8"/><path d="M14 10a4 4 0 0 0-5.66 0l-3.54 3.54a4 4 0 1 0 5.66 5.66l1.41-1.41" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>Shareable links</span>
+          </span>
+        </div>
+      </div>
+      <div class="home-hero-aside" aria-label="Site summary">
+        <div class="home-stat">
+          <span class="home-stat-label">Programs</span>
+          <span class="home-stat-value">Honours / Degree / Masters</span>
+        </div>
+        <div class="home-stat">
+          <span class="home-stat-label">Published routines</span>
+          <span class="home-stat-value">{routines.length}</span>
+        </div>
+        <div class="home-stat">
+          <span class="home-stat-label">Official source</span>
+          <span class="home-stat-value"><a href={SITE.officialLinks.nuNotices} target="_blank" rel="noopener noreferrer" style="color:inherit;">nu.ac.bd</a></span>
+        </div>
+        <div class="home-stat">
+          <span class="home-stat-label">Timezone</span>
+          <span class="home-stat-value">Asia/Dhaka (UTC+6)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="catalog-section" aria-label="Available routines">
+    <div class="catalog-head">
+      <div>
+        <h2 class="catalog-title">Browse routines</h2>
+        <p class="catalog-sub">Pick a program and session. Each routine has department-wise schedules, a live countdown, and a shareable link for every subject.</p>
+      </div>
+    </div>
+    <div class="catalog-grid">
+      {routines.map((r) => (
+        <a class="routine-card" href={getRoutinePath(r)}>
+          <div class="routine-card-top">
+            <div>
+              <p class="routine-card-kicker">{r.programLabel} · {r.yearLabel}</p>
+              <h3 class="routine-card-title">{r.title}</h3>
+            </div>
+            <span class={`routine-card-badge${r.status === 'published' ? '' : ' muted'}`}>{r.status === 'published' ? 'Live' : r.status}</span>
+          </div>
+          <div class="routine-card-meta">
+            <span><strong>{r.departments.length}</strong> departments</span>
+            <span><strong>{r.examTimeLabel}</strong> daily</span>
+            <span>{routineDateRangeLabel(r)}</span>
+          </div>
+          <div class="routine-card-footer">
+            <span>Open routine</span>
+            <span class="routine-card-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M7 7h10v10" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <p class="info-box-title">Missing a routine?</p>
+        <p>This site is built to support <strong>Honours, Degree, and Masters</strong> routines (any year/session). When a new official NU notice is published, add a JSON file and the site generates the pages automatically.</p>
+        <p style="margin-top:10px;"><a href={SITE.officialLinks.nuNotices} target="_blank" rel="noopener noreferrer">Check NU recent notices &rarr;</a></p>
+      </div>
+      <div class="info-box">
+        <p class="info-box-title">How to use</p>
+        <ul>
+          <li>Open a routine and select your department/subject.</li>
+          <li>Tap <strong>Pin this department</strong> to save it on your device.</li>
+          <li>Use <strong>Copy link</strong> to share the exact department URL.</li>
+          <li>Always verify with the official NU PDF/notice.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div style="margin-top: 24px;">
+    <div class="catalog-section" style="padding-top:0;">
+      <div class="catalog-head">
+        <div>
+          <p class="featured-label">Featured routine</p>
+          <h2 class="catalog-title">{featured.title}</h2>
+          <p class="catalog-sub">The most relevant routine right now. Use the selector below to find your department.</p>
+        </div>
+        <a class="btn btn-ghost" href={getRoutinePath(featured)}>
+          <span>Open full page</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 17L17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <RoutineView routine={featured} selectedDeptId={featured.departments.find(d => d.id === SITE.defaultDepartmentId)?.id || featured.departments[0].id} pageKind="routine" />
+  </main>
+
+  <SiteFooter routine={featured} />
+  <PromoBar />
+</BaseLayout>

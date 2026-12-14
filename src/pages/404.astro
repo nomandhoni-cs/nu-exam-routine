@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import PromoBar from '@/components/PromoBar.astro';
+import { getFeaturedRoutine, getRoutinePath } from '@/lib/routines';
+import { SITE } from '@/data/site';
+
+const featured = getFeaturedRoutine();
+---
+<BaseLayout
+  title="Page not found"
+  description="The page you requested could not be found. Browse National University exam routines by program, year, and department."
+  noindex={true}
+>
+  <SiteHeader />
+  <main id="main-content">
+    <div class="home-hero">
+      <div class="home-hero-inner" style="grid-template-columns: 1fr;">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>404</span>
+          </p>
+          <h1>Page not <span class="hl">found</span></h1>
+          <p class="hero-sub">
+            The page you’re looking for doesn’t exist (or the routine link may have changed).
+            Go back home or open the latest routine.
+          </p>
+          <div class="page-actions">
+            <a class="btn btn-primary" href="/">Go home</a>
+            <a class="btn btn-ghost" href={getRoutinePath(featured)}>Open featured routine</a>
+            <a class="btn btn-ghost" href={SITE.officialLinks.nuNotices} target="_blank" rel="noopener noreferrer">NU official notices</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <SiteFooter />
+  <PromoBar />
+</BaseLayout>
