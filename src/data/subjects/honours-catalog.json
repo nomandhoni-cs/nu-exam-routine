@@ -1,0 +1,62 @@
+{
+  "program": "honours",
+  "label": "Honours",
+  "labelBn": "অনার্স",
+  "updated": "2026-12-14",
+  "sources": [
+    {
+      "label": "National University (NU) official notices and routines",
+      "url": "https://www.nu.ac.bd/recent-notice.php"
+    },
+    {
+      "label": "NU Honours 4th Year Routine 2025 (exam code 2203): department/code mapping verified from official routine PDF",
+      "url": "https://www.nu.ac.bd/uploads/2025/12/08/2203_4th_year_r.pdf"
+    },
+    {
+      "label": "NU BBA Honours syllabus (subject code pattern reference)",
+      "url": "https://educationsinbd.com/bba-honours-all-year-book-list/"
+    },
+    {
+      "label": "NU Honours subject syllabuses (nubd24.com / nubd.info, cross-checked with NU syllabus)",
+      "url": "https://nubd24.com/"
+    }
+  ],
+  "notes": [
+    "Honours course is a 4-year program under National University (BA/BSS/BBA/BSc/BMusic etc.).",
+    "Subject codes follow a consistent pattern: the 2nd and 3rd digits identify the subject/department, the 1st digit indicates the year (1=1st year, 2=2nd year, 3=3rd year, 4=4th year). Example: Accounting uses 25xx (2125xx 1st year, 2225xx 2nd, 2325xx 3rd, 2425xx 4th). The last digits identify the paper within the year.",
+    "The department list below is based on the official Honours 4th Year Examination 2025 routine (31 departments). NU may offer additional departments in other sessions; add them to the relevant routine JSON when confirmed by an official notice."
+  ],
+  "subjects": [
+    { "id": "bangla", "name": "Bangla", "nameBn": "বাংলা", "group": "BA", "program": "honours", "codePrefix": "10", "fourthYearPrefix": "2410" },
+    { "id": "english", "name": "English", "nameBn": "ইংরেজি", "group": "BA", "program": "honours", "codePrefix": "11", "fourthYearPrefix": "2411" },
+    { "id": "arabic", "name": "Arabic", "nameBn": "আরবি", "group": "BA", "program": "honours", "codePrefix": "12", "fourthYearPrefix": "2412" },
+    { "id": "sanskrit", "name": "Sanskrit", "nameBn": "সংস্কৃত", "group": "BA", "program": "honours", "codePrefix": "13", "fourthYearPrefix": "2413" },
+    { "id": "history", "name": "History", "nameBn": "ইতিহাস", "group": "BA", "program": "honours", "codePrefix": "15", "fourthYearPrefix": "2415" },
+    { "id": "islamic-history-culture", "name": "Islamic History & Culture", "nameBn": "ইসলামের ইতিহাস ও সংস্কৃতি", "group": "BA", "program": "honours", "codePrefix": "16", "fourthYearPrefix": "2416" },
+    { "id": "philosophy", "name": "Philosophy", "nameBn": "দর্শন", "group": "BA", "program": "honours", "codePrefix": "17", "fourthYearPrefix": "2417" },
+    { "id": "islamic-studies", "name": "Islamic Studies", "nameBn": "ইসলামী শিক্ষা", "group": "BA", "program": "honours", "codePrefix": "18", "fourthYearPrefix": "2418" },
+    { "id": "political-science", "name": "Political Science", "nameBn": "রাষ্ট্রবিজ্ঞান", "group": "BSS", "program": "honours", "codePrefix": "19", "fourthYearPrefix": "2419" },
+    { "id": "sociology", "name": "Sociology", "nameBn": "সমাজবিজ্ঞান", "group": "BSS", "program": "honours", "codePrefix": "20", "fourthYearPrefix": "2420" },
+    { "id": "social-work", "name": "Social Work", "nameBn": "সমাজকর্ম", "group": "BSS", "program": "honours", "codePrefix": "21", "fourthYearPrefix": "2421" },
+    { "id": "economics", "name": "Economics", "nameBn": "অর্থনীতি", "group": "BSS", "program": "honours", "codePrefix": "22", "fourthYearPrefix": "2422" },
+    { "id": "marketing", "name": "Marketing", "nameBn": "মার্কেটিং", "group": "BBA", "program": "honours", "codePrefix": "23", "fourthYearPrefix": "2423" },
+    { "id": "finance-banking", "name": "Finance & Banking", "nameBn": "ফিন্যান্স এন্ড ব্যাংকিং", "group": "BBA", "program": "honours", "codePrefix": "24", "fourthYearPrefix": "2424" },
+    { "id": "accounting", "name": "Accounting", "nameBn": "হিসাববিজ্ঞান", "group": "BBA", "program": "honours", "codePrefix": "25", "fourthYearPrefix": "2425" },
+    { "id": "management", "name": "Management", "nameBn": "ব্যবস্থাপনা", "group": "BBA", "program": "honours", "codePrefix": "26", "fourthYearPrefix": "2426" },
+    { "id": "physics", "name": "Physics", "nameBn": "পদার্থবিজ্ঞান", "group": "BSc", "program": "honours", "codePrefix": "27", "fourthYearPrefix": "2427" },
+    { "id": "chemistry", "name": "Chemistry", "nameBn": "রসায়ন", "group": "BSc", "program": "honours", "codePrefix": "28", "fourthYearPrefix": "2428" },
+    { "id": "biochemistry-molecular-biology", "name": "Biochemistry & Molecular Biology", "nameBn": "প্রাণ-রসায়ন ও আণবিক জীববিজ্ঞান", "group": "BSc", "program": "honours", "codePrefix": "29", "fourthYearPrefix": "2429" },
+    { "id": "botany", "name": "Botany", "nameBn": "উদ্ভিদবিজ্ঞান", "group": "BSc", "program": "honours", "codePrefix": "30", "fourthYearPrefix": "2430" },
+    { "id": "zoology", "name": "Zoology", "nameBn": "প্রাণিবিদ্যা", "group": "BSc", "program": "honours", "codePrefix": "31", "fourthYearPrefix": "2431" },
+    { "id": "geography-environment", "name": "Geography & Environment", "nameBn": "ভূগোল ও পরিবেশ", "group": "BSc", "program": "honours", "codePrefix": "32", "fourthYearPrefix": "2432" },
+    { "id": "soil-science", "name": "Soil Science", "nameBn": "মৃত্তিকা বিজ্ঞান", "group": "BSc", "program": "honours", "codePrefix": "33", "fourthYearPrefix": "2433" },
+    { "id": "psychology", "name": "Psychology", "nameBn": "মনোবিজ্ঞান", "group": "BSc", "program": "honours", "codePrefix": "34", "fourthYearPrefix": "2434" },
+    { "id": "home-economics", "name": "Home Economics", "nameBn": "গার্হস্থ্য অর্থনীতি", "group": "BSc", "program": "honours", "codePrefix": "35", "fourthYearPrefix": "2435" },
+    { "id": "statistics", "name": "Statistics", "nameBn": "পরিসংখ্যান", "group": "BSc", "program": "honours", "codePrefix": "36", "fourthYearPrefix": "2436" },
+    { "id": "mathematics", "name": "Mathematics", "nameBn": "গণিত", "group": "BSc", "program": "honours", "codePrefix": "37", "fourthYearPrefix": "2437" },
+    { "id": "library-information-science", "name": "Library & Information Science", "nameBn": "গ্রন্থাগার ও তথ্য বিজ্ঞান", "group": "BA", "program": "honours", "codePrefix": "38", "fourthYearPrefix": "2438" },
+    { "id": "anthropology", "name": "Anthropology", "nameBn": "নৃ-বিজ্ঞান", "group": "BSc", "program": "honours", "codePrefix": "40", "fourthYearPrefix": "2440" },
+    { "id": "environmental-science", "name": "Environmental Science", "nameBn": "পরিবেশ বিজ্ঞান", "group": "BSc", "program": "honours", "codePrefix": "44", "fourthYearPrefix": "2444" },
+    { "id": "music", "name": "Music", "nameBn": "সঙ্গীত", "group": "BA", "program": "honours", "codePrefix": "45", "fourthYearPrefix": "2445" }
+  ]
+}

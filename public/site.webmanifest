@@ -1,0 +1,23 @@
+{
+  "name": "NU Exam Routine - National University Bangladesh",
+  "short_name": "NU Routine",
+  "description": "National University Bangladesh exam routine finder with live countdown. Honours, Degree, Masters. জাতীয় বিশ্ববিদ্যালয়ের পরীক্ষার রুটিন।",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F1E7",
+  "theme_color": "#D4FF00",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

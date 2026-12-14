@@ -1,0 +1,158 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import PromoBar from '@/components/PromoBar.astro';
+import RoutineView from '@/components/RoutineView.astro';
+import { SITE } from '@/data/site';
+import { allRoutines, getRoutinePath, getDepartmentPath, getDepartmentOgPath, routineDateRangeLabel, getDepartmentKeywords } from '@/lib/routines';
+import type { Routine, Department } from '@/data/types';
+
+export function getStaticPaths() {
+  return allRoutines.flatMap((routine) =>
+    routine.departments.map((dept) => ({
+      params: {
+        program: routine.program,
+        year: routine.year,
+        session: routine.session,
+        dept: dept.id,
+      },
+      props: { routine, dept },
+    }))
+  );
+}
+
+interface Props { routine: Routine; dept: Department }
+const { routine, dept } = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || SITE.url;
+const canonical = new URL(getDepartmentPath(routine, dept), siteUrl).toString();
+const routineUrl = new URL(getRoutinePath(routine), siteUrl).toString();
+
+const title = `${dept.name} - ${routine.title}`;
+const description = `${dept.name} (${dept.group}) ${routine.programLabel} ${routine.yearLabel} exam routine ${routine.session}. ${dept.exams.length} exams from ${routineDateRangeLabel(routine)}, ${routine.examTimeLabel} daily (Bangladesh time). ${dept.nameBn} পরীক্ষার রুটিন।`;
+const keywords = getDepartmentKeywords(routine, dept);
+const ogImage = getDepartmentOgPath(routine, dept);
+
+const exams = dept.exams;
+const first = exams[0];
+const last = exams[exams.length - 1];
+
+const jsonLd = [
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    name: SITE.name,
+    url: `${siteUrl}/`,
+    inLanguage: ['en', 'bn'],
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: ['en', 'bn'],
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: [
+      { '@type': 'Thing', name: `${dept.name} ${routine.title}` },
+      { '@type': 'Thing', name: routine.title },
+    ],
+    dateModified: routine.lastUpdated,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: `${routine.programLabel} ${routine.yearLabel} ${routine.session}`, item: routineUrl },
+      { '@type': 'ListItem', position: 3, name: dept.name, item: canonical },
+    ],
+  },
+  {
+    '@type': 'ItemList',
+    name: `${dept.name} exam schedule`,
+    itemListElement: exams.map((exam, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${exam.title || dept.name} (${exam.code})`,
+      description: `${exam.date} ${routine.examTimeLabel} Asia/Dhaka`,
+    })),
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `When is the ${dept.name} ${routine.programLabel} ${routine.yearLabel} exam ${routine.session}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${dept.name} (${routine.title}) has ${exams.length} exams from ${first?.date} to ${last?.date}, starting at ${routine.examTimeLabel} (Bangladesh time) each day.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: `How many exams are there for ${dept.name} in ${routine.title}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${dept.name} has ${exams.length} exams in this routine (${routineDateRangeLabel(routine)}).`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: `${dept.nameBn} ${routine.yearLabelBn} পরীক্ষার রুটিন ${routine.session}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${dept.nameBn} (${routine.titleBn}) পরীক্ষাগুলো ${first?.date} থেকে ${last?.date} পর্যন্ত, প্রতিদিন ${routine.examTimeLabel} এ অনুষ্ঠিত হবে।`,
+        },
+      },
+    ],
+  },
+  ...exams.map((exam) => ({
+    '@type': 'Event',
+    name: `${exam.title || dept.name} (${exam.code}) - ${routine.title}`,
+    startDate: `${exam.date}T${routine.examTime}:00${routine.timezoneOffset}`,
+    endDate: `${exam.date}T${String((parseInt(routine.examTime.split(':')[0], 10) + (routine.examDurationHours || 4)) % 24).padStart(2, '0')}:${routine.examTime.split(':')[1] || '00'}:00${routine.timezoneOffset}`,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: 'National University affiliated colleges, Bangladesh',
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'BD',
+      },
+    },
+    organizer: {
+      '@type': 'Organization',
+      name: 'National University, Bangladesh',
+      url: SITE.officialLinks.nuHome,
+    },
+    description: `${exam.title || dept.name} (${dept.name}, ${dept.group}) - ${routine.title}. Exam code: ${exam.code}. Time: ${routine.examTimeLabel} (${routine.timezone}).`,
+    url: canonical,
+  })),
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical={canonical}
+  ogImage={ogImage}
+  ogImageAlt={`${dept.name} ${routine.title} exam routine`}
+  jsonLd={jsonLd}
+>
+  <SiteHeader />
+  <main id="main-content">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href={getRoutinePath(routine)}>{routine.programLabel} {routine.yearLabel} {routine.session}</a></li>
+        <li><span aria-current="page">{dept.name}</span></li>
+      </ol>
+    </nav>
+
+    <RoutineView routine={routine} selectedDeptId={dept.id} pageKind="department" />
+  </main>
+  <SiteFooter routine={routine} />
+  <PromoBar />
+</BaseLayout>

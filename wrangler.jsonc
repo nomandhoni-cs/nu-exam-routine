@@ -1,0 +1,20 @@
+/**
+ * Cloudflare deployment configuration (static assets).
+ *
+ * This project builds to static HTML/CSS/JS (Astro output: 'static'),
+ * so no Worker runtime is needed. Cloudflare serves the dist/ folder directly.
+ *
+ * Deploy options:
+ *   1. Cloudflare Pages dashboard: connect the repo, set build command `npm run build`
+ *      and output directory `dist`.
+ *   2. CLI: npm run build && npx wrangler deploy
+ */
+{
+  "name": "nu-exam-routine",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

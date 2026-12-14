@@ -1,0 +1,62 @@
+{
+  "program": "degree",
+  "label": "Degree (Pass)",
+  "labelBn": "ডিগ্রি (পাস)",
+  "updated": "2026-12-14",
+  "sources": [
+    {
+      "label": "National University (NU) recent notices / exam routines",
+      "url": "https://www.nu.ac.bd/recent-notice.php"
+    },
+    {
+      "label": "NU Degree 1st Year Routine 2026 (exam code 1101): subject codes verified from published routine",
+      "url": "https://nuinfo.bd/degree-1st-year-routine/"
+    },
+    {
+      "label": "NU Degree 2nd Year Routine 2025 (exam code 1102): subject codes verified from published routine",
+      "url": "https://students.bd/en/notice/nu-degree-pass-2nd-year-exam-routine-2025-2026"
+    },
+    {
+      "label": "NU Degree subject list & code reference",
+      "url": "https://nuresult.com.bd/nu-degree-subject-list-code/"
+    }
+  ],
+  "notes": [
+    "Degree (Pass) is a 3-year program under National University (BA, BSS, BSc, BBS, B Music, B Sports).",
+    "Subject codes follow the pattern: 1st digit = year (1=1st year, 2=2nd year, 3=3rd year), middle digits = subject area, last digits = paper number (odd/even for 1st/2nd paper etc.).",
+    "Compulsory subjects: 1st year: History of the Emergence of Independent Bangladesh (111501); 2nd year: Bangla National Language (131001) / Alternative (131003); 3rd year: English (compulsory). (Verify per session notice.)",
+    "This catalog is a reference for building routine JSON files. Always confirm codes against the official NU notice/PDF for the specific exam session."
+  ],
+  "subjects": [
+    { "id": "bangla", "name": "Bangla (Elective)", "nameBn": "বাংলা (ঐচ্ছিক)", "group": "BA", "program": "degree" },
+    { "id": "english", "name": "English (Elective)", "nameBn": "ইংরেজি (ঐচ্ছিক)", "group": "BA", "program": "degree" },
+    { "id": "arabic", "name": "Arabic", "nameBn": "আরবি", "group": "BA", "program": "degree" },
+    { "id": "sanskrit", "name": "Sanskrit", "nameBn": "সংস্কৃত", "group": "BA", "program": "degree" },
+    { "id": "pali", "name": "Pali", "nameBn": "পালি", "group": "BA", "program": "degree" },
+    { "id": "history", "name": "History", "nameBn": "ইতিহাস", "group": "BA", "program": "degree" },
+    { "id": "islamic-history-culture", "name": "Islamic History & Culture", "nameBn": "ইসলামের ইতিহাস ও সংস্কৃতি", "group": "BA", "program": "degree" },
+    { "id": "philosophy", "name": "Philosophy", "nameBn": "দর্শন", "group": "BA", "program": "degree" },
+    { "id": "islamic-studies", "name": "Islamic Studies", "nameBn": "ইসলামী শিক্ষা", "group": "BA", "program": "degree" },
+    { "id": "library-information-science", "name": "Library and Information Science", "nameBn": "গ্রন্থাগার ও তথ্য বিজ্ঞান", "group": "BSS", "program": "degree" },
+    { "id": "political-science", "name": "Political Science", "nameBn": "রাষ্ট্রবিজ্ঞান", "group": "BSS", "program": "degree" },
+    { "id": "sociology", "name": "Sociology", "nameBn": "সমাজবিজ্ঞান", "group": "BSS", "program": "degree" },
+    { "id": "social-work", "name": "Social Work", "nameBn": "সমাজকর্ম", "group": "BSS", "program": "degree" },
+    { "id": "economics", "name": "Economics", "nameBn": "অর্থনীতি", "group": "BSS", "program": "degree" },
+    { "id": "psychology", "name": "Psychology", "nameBn": "মনোবিজ্ঞান", "group": "BSS", "program": "degree" },
+    { "id": "accounting", "name": "Accounting", "nameBn": "হিসাববিজ্ঞান", "group": "BBS", "program": "degree" },
+    { "id": "management", "name": "Management", "nameBn": "ব্যবস্থাপনা", "group": "BBS", "program": "degree" },
+    { "id": "marketing", "name": "Marketing", "nameBn": "মার্কেটিং", "group": "BBS", "program": "degree" },
+    { "id": "finance-banking", "name": "Finance & Banking", "nameBn": "ফিন্যান্স ও ব্যাংকিং", "group": "BBS", "program": "degree" },
+    { "id": "physics", "name": "Physics", "nameBn": "পদার্থবিজ্ঞান", "group": "BSc", "program": "degree" },
+    { "id": "chemistry", "name": "Chemistry", "nameBn": "রসায়ন", "group": "BSc", "program": "degree" },
+    { "id": "botany", "name": "Botany", "nameBn": "উদ্ভিদবিজ্ঞান", "group": "BSc", "program": "degree" },
+    { "id": "zoology", "name": "Zoology", "nameBn": "প্রাণিবিদ্যা", "group": "BSc", "program": "degree" },
+    { "id": "mathematics", "name": "Mathematics", "nameBn": "গণিত", "group": "BSc", "program": "degree" },
+    { "id": "statistics", "name": "Statistics", "nameBn": "পরিসংখ্যান", "group": "BSc", "program": "degree" },
+    { "id": "geography-environment", "name": "Geography & Environment", "nameBn": "ভূগোল ও পরিবেশ", "group": "BSc", "program": "degree" },
+    { "id": "soil-science", "name": "Soil Science", "nameBn": "মৃত্তিকা বিজ্ঞান", "group": "BSc", "program": "degree" },
+    { "id": "home-economics", "name": "Home Economics", "nameBn": "গার্হস্থ্য অর্থনীতি", "group": "BSc", "program": "degree" },
+    { "id": "music", "name": "Music", "nameBn": "সঙ্গীত", "group": "BMusic", "program": "degree" },
+    { "id": "sports-science", "name": "Sports Science", "nameBn": "ক্রীড়া বিজ্ঞান", "group": "BSports", "program": "degree" }
+  ]
+}

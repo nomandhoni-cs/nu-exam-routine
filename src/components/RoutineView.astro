@@ -1,0 +1,431 @@
+---
+import type { Routine, Department } from '@/data/types';
+import { formatExamDateShort, getDepartmentPath, getRoutinePath, routineDateRangeLabel } from '@/lib/routines';
+import { SITE } from '@/data/site';
+
+interface Props {
+  routine: Routine;
+  selectedDeptId: string;
+  /** 'routine' = index page, 'department' = per-department page */
+  pageKind?: 'routine' | 'department';
+}
+
+const { routine, selectedDeptId, pageKind = 'routine' } = Astro.props;
+
+const selectedDept = routine.departments.find((d) => d.id === selectedDeptId) || routine.departments[0];
+const groups = routine.groups.length > 0 ? routine.groups : [...new Set(routine.departments.map((d) => d.group))];
+const totalExams = selectedDept.exams.length;
+const dateRange = routineDateRangeLabel(routine);
+
+// Pre-render first exam as "next" placeholder; client JS will correct it.
+const firstExam = selectedDept.exams[0];
+const firstExamDate = firstExam ? formatExamDateShort(firstExam.date, routine.timezone) : null;
+
+function examTitle(exam: { title?: string | null; code: string }, dept: Department): string {
+  return exam.title || dept.name;
+}
+
+function examMetaLabel(exam: { title?: string | null; code: string }, dept: Department, index: number): string {
+  if (exam.title) return dept.name;
+  return `${dept.group} · Paper ${index + 1}`;
+}
+
+---
+<div class="page-wrap" data-page-kind={pageKind}>
+  <div id="routine-view-root">
+    <section class="hero" aria-label="Exam routine overview">
+      <div class="hero-left">
+        <div class="hero-brand-row">
+          <div class="nu-logo-wrap">
+            <img src="/nu-logo.png" alt="National University Bangladesh logo" class="nu-logo" width="200" height="291" loading="eager" decoding="async" />
+          </div>
+          <div class="hero-brand-text">
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              <span>National University Bangladesh</span>
+            </p>
+            <p class="eyebrow-bn" lang="bn">জাতীয় বিশ্ববিদ্যালয়, বাংলাদেশ</p>
+          </div>
+        </div>
+
+        <p class="featured-label">
+          <span>{routine.programLabel} &middot; {routine.yearLabel} &middot; Session {routine.session}</span>
+        </p>
+
+        <h1>{routine.programLabel} {routine.yearLabel} <span class="hl">Exam Routine {routine.session}</span></h1>
+        <p class="hero-sub">
+          National University exam routine Bangladesh for <strong>{routine.title}</strong>. Track every exam with a live countdown, see the full department-wise schedule, and pin your subject for next time.
+          <span lang="bn" style="display:block;margin-top:8px;color:#5A5A52;font-size:14px;">জাতীয় বিশ্ববিদ্যালয়ের {routine.yearLabelBn} পরীক্ষার রুটিন {routine.session}. আপনার ডিপার্টমেন্ট বেছে নিয়ে পিন করে রাখুন।</span>
+        </p>
+
+        <div class="hero-meta-row">
+          <span class="meta-tag accent">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            <span>Exam time: {routine.examTimeLabel} daily</span>
+          </span>
+          <span class="meta-tag">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></svg>
+            <span>{dateRange}</span>
+          </span>
+          <span class="meta-tag">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+            <span id="heroDeptCount">{routine.departments.length} departments</span>
+          </span>
+          {routine.examCode && (
+            <span class="meta-tag">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 7h10v10H7z" stroke="currentColor" stroke-width="2"/><path d="M9 11h6M9 14h4" stroke="currentColor" stroke-width="2"/></svg>
+              <span>Exam code: {routine.examCode}</span>
+            </span>
+          )}
+        </div>
+
+        {pageKind === 'department' && (
+          <div class="page-actions">
+            <a class="btn btn-ghost" href={getRoutinePath(routine)}>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>All departments</span>
+            </a>
+            <a class="btn btn-ghost" href="/">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V21h-6v-5h-6v5H3v-10.5Z" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>Home</span>
+            </a>
+          </div>
+        )}
+      </div>
+
+      <div class="hero-right" aria-label="Next exam countdown">
+        <div class="countdown-label">
+          <div class="countdown-label-left">
+            <span class="countdown-kicker">Next exam countdown</span>
+            <p class="countdown-dept-name" id="heroDeptName">{selectedDept.name}</p>
+            <p class="countdown-dept-sub" id="heroDeptSub">{selectedDept.group} · {routine.programLabel} {routine.yearLabel} · {routine.session}</p>
+          </div>
+          <div class="live-badge" aria-label="Live countdown">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Live</span>
+          </div>
+        </div>
+
+        <div class="countdown-grid" aria-label="Time remaining">
+          <div class="count-box">
+            <span class="count-num" id="cdDays">--</span>
+            <span class="count-unit">Days</span>
+          </div>
+          <div class="count-box">
+            <span class="count-num" id="cdHours">--</span>
+            <span class="count-unit">Hours</span>
+          </div>
+          <div class="count-box">
+            <span class="count-num" id="cdMins">--</span>
+            <span class="count-unit">Minutes</span>
+          </div>
+          <div class="count-box">
+            <span class="count-num" id="cdSecs">--</span>
+            <span class="count-unit">Seconds</span>
+          </div>
+        </div>
+
+        <div class="next-exam-note">
+          <div style="min-width:0;">
+            <span class="next-exam-note-label" id="nextLabel">Up next</span>
+            <p class="next-exam-note-title" id="nextExamTitle">{firstExam ? examTitle(firstExam, selectedDept) : 'No exams'}</p>
+            <p class="next-exam-note-meta" id="nextExamMeta">{firstExam ? `Code: ${firstExam.code} · ${routine.examTimeLabel} (BD)` : '--'}</p>
+          </div>
+          <div class="next-exam-date-pill" id="nextExamDatePill">
+            {firstExamDate ? (<>{parseInt(firstExamDate.day, 10)} {firstExamDate.month} {firstExamDate.year}<br />{firstExamDate.weekday}</>) : '--'}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" style="padding-top:18px;" aria-label="Routine summary">
+      <div class="info-box">
+        <p class="info-box-title">At a glance</p>
+        <p>
+          <strong>{routine.title}</strong> <span lang="bn">({routine.titleBn})</span> starts <strong>{routine.startDate}</strong> and ends <strong>{routine.endDate}</strong>.
+          Daily exam time: <strong>{routine.examTimeLabel}</strong> ({routine.timezone}, UTC{routine.timezoneOffset}).
+          {routine.examCode && <> Exam code: <strong>{routine.examCode}</strong>.</>}
+          {' '}Total departments: <strong>{routine.departments.length}</strong>. Groups: {routine.groups.join(', ')}.
+        </p>
+        <p style="margin-top:8px;">
+          <strong>Official source:</strong>{' '}
+          {routine.sources && routine.sources[0]?.url
+            ? <a href={routine.sources[0].url} target="_blank" rel="noopener noreferrer">{routine.sources[0].label}</a>
+            : <a href={SITE.officialLinks.nuNotices} target="_blank" rel="noopener noreferrer">National University notices (nu.ac.bd)</a>}
+          {' '}<span aria-hidden="true">·</span> <strong>Last updated:</strong> {routine.lastUpdated}
+          {' '}<span aria-hidden="true">·</span> <strong>Status:</strong> unofficial convenience view (verify with official NU notice).
+        </p>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Department controls">
+      <div class="controls-top">
+        <div>
+          <p class="controls-title">Find your department</p>
+          <p class="controls-sub">Select your subject/department, then pin it. Your pinned department is saved on this device.</p>
+        </div>
+        <div class="controls-actions">
+          <button type="button" class="btn btn-primary" id="pinBtn" aria-pressed="false" title="Save this department on this device">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path class="pin-icon-path" d="M9 4h6l-1 1v5l2 2v2h-4v5l-1 1-1-1v-5H6v-2l2-2V5L9 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/>
+            </svg>
+            <span id="pinBtnText">Pin this department</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="shareBtn" title="Copy this page link">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M10 14a4 4 0 0 0 5.66 0l3.54-3.54a4 4 0 0 0-5.66-5.66l-1.41 1.41" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M14 10a4 4 0 0 0-5.66 0l-3.54 3.54a4 4 0 1 0 5.66 5.66l1.41-1.41" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <span>Copy link</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label class="field-label" for="deptSearch">Search department</label>
+          <input id="deptSearch" class="search-input" type="search" placeholder="Type to filter (e.g. Accounting, English, CSE...)" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="deptSelect">Department / Subject</label>
+          <div class="select-wrap">
+            <select id="deptSelect" class="dept-select">
+              {groups.map((group) => {
+                const depts = routine.departments.filter((d) => d.group === group);
+                if (depts.length === 0) return null;
+                return (
+                  <optgroup label={group}>
+                    {depts.map((dept) => (
+                      <option value={dept.id} selected={dept.id === selectedDept.id}>
+                        {dept.name} ({dept.group})
+                      </option>
+                    ))}
+                  </optgroup>
+                );
+              })}
+            </select>
+          </div>
+        </div>
+        <div class="field field-pin-state">
+          <span class="field-label">Pinned department</span>
+          <div class="pin-state" id="pinState" aria-live="polite">
+            <svg class="pin-state-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M9 4h6l-1 1v5l2 2v2h-4v5l-1 1-1-1v-5H6v-2l2-2V5L9 4Z" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <span id="pinStateText">No department pinned yet.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row" aria-label="Filter by group">
+        <span class="filter-label">Group:</span>
+        <button type="button" class="filter-chip active" data-group="all">All</button>
+        {groups.map((group) => (
+          <button type="button" class="filter-chip" data-group={group}>{group}</button>
+        ))}
+      </div>
+    </section>
+    <section aria-label="Exam summary">
+      <div class="stats-row">
+        <div class="stat-card highlight">
+          <span class="stat-label">Next exam</span>
+          <p class="stat-value" id="statNextDate">{firstExamDate ? `${parseInt(firstExamDate.day, 10)} ${firstExamDate.month} ${firstExamDate.year}` : '--'}</p>
+          <p class="stat-note" id="statNextName">{firstExam ? examTitle(firstExam, selectedDept) : 'No upcoming exams'}</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Time left (next)</span>
+          <p class="stat-value mono" id="statTimeLeft">--</p>
+          <p class="stat-note" id="statTimeLeftNote">Until next exam starts</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Exams completed</span>
+          <p class="stat-value" id="statCompleted">0 / {totalExams}</p>
+          <p class="stat-note" id="statCompletedNote">For selected department</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Exams remaining</span>
+          <p class="stat-value" id="statRemaining">{totalExams}</p>
+          <p class="stat-note" id="statRemainingNote">Including the next exam</p>
+        </div>
+      </div>
+
+      <div class="progress-wrap" aria-label="Exam progress">
+        <div class="progress-head">
+          <span class="progress-label">Progress</span>
+          <span class="progress-value" id="progressText">0% complete (0 of {totalExams})</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Exam completion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div class="progress-bar empty" id="progressBar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Department exam list" id="routineSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="routineTitle">{selectedDept.name} routine <span class="count-badge">{totalExams} exams</span></h2>
+          <p class="section-sub" id="routineSub">{routine.programLabel} {routine.yearLabel} ({routine.session}) · {selectedDept.group} · National University Bangladesh. All times shown in Bangladesh time (UTC+6).</p>
+        </div>
+        <div class="section-head-right">
+          <div class="legend" aria-label="Status legend">
+            <span class="legend-item"><span class="legend-swatch next" aria-hidden="true"></span>Next</span>
+            <span class="legend-item"><span class="legend-swatch today" aria-hidden="true"></span>Today</span>
+            <span class="legend-item"><span class="legend-swatch done" aria-hidden="true"></span>Done</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-list" id="examList">
+        {selectedDept.exams.map((exam, index) => {
+          const d = formatExamDateShort(exam.date, routine.timezone);
+          const isNext = index === 0;
+          return (
+            <article class={`exam-card${isNext ? ' is-next' : ''}`} data-exam-index={index} data-date={exam.date} data-code={exam.code}>
+              <div class="exam-date">
+                <div class="exam-date-box" aria-hidden="true">
+                  <span class="exam-month">{d.month}</span>
+                  <span class="exam-day">{parseInt(d.day, 10)}</span>
+                </div>
+                <div class="exam-date-meta">
+                  <span class="exam-weekday">{d.weekday}</span>
+                  <span class="exam-year">{d.year}</span>
+                </div>
+              </div>
+              <div class="exam-main">
+                <div class="exam-title-row">
+                  <h3 class="exam-title">{examTitle(exam, selectedDept)}</h3>
+                  {isNext && <span class="exam-badge next">Next exam</span>}
+                </div>
+                <div class="exam-meta">
+                  <span class="exam-code">Code: {exam.code}</span>
+                  <span class="exam-meta-sep" aria-hidden="true"></span>
+                  <span>{routine.examTimeLabel} (Asia/Dhaka)</span>
+                  <span class="exam-meta-sep" aria-hidden="true"></span>
+                  <span>{examMetaLabel(exam, selectedDept, index)}</span>
+                </div>
+              </div>
+              <div class="exam-countdown">
+                <span class="exam-countdown-label">Time remaining</span>
+                <span class="exam-countdown-value" data-countdown-value={index}>--</span>
+                <span class="exam-countdown-sub" data-countdown-sub={index}>{d.day} {d.month} {d.year}</span>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="source-strip" aria-label="Routine source">
+        <div>
+          <strong>Source:</strong>
+          {routine.sources && routine.sources.length > 0 ? (
+            routine.sources.map((s, i) => (
+              <>
+                {i > 0 && <span> · </span>}
+                {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a> : <span>{s.label}</span>}
+              </>
+            ))
+          ) : (
+            <a href={SITE.officialLinks.nuNotices} target="_blank" rel="noopener noreferrer">National University official notices (nu.ac.bd)</a>
+          )}
+        </div>
+        <div><strong>Last updated:</strong> {routine.lastUpdated}</div>
+      </div>
+
+      {routine.notes && routine.notes.length > 0 && (
+        <div class="info-box" style="margin-top:16px;">
+          <p class="info-box-title">Notes</p>
+          <ul>
+            {routine.notes.map((note) => (
+              <li>
+                <span>{note.text}</span>
+                {note.textBn && <span lang="bn" style="display:block;color:var(--ink-faint);margin-top:4px;">{note.textBn}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+
+    <section class="faq-section" aria-label="Frequently asked questions" id="faq">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Common questions</h2>
+          <p class="section-sub">Quick answers about the {routine.programLabel} {routine.yearLabel} exam routine ({routine.session}).</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>When does the {routine.title} start?</summary>
+          <div class="faq-answer">
+            <p>The {routine.title} starts on <strong>{formatExamDateShort(routine.startDate, routine.timezone).day} {formatExamDateShort(routine.startDate, routine.timezone).month} {formatExamDateShort(routine.startDate, routine.timezone).year}</strong> ({formatExamDateShort(routine.startDate, routine.timezone).weekday}). Exams are held daily at <strong>{routine.examTimeLabel}</strong> (Bangladesh time).</p>
+            <p lang="bn">{routine.titleBn} শুরু <strong>{formatExamDateShort(routine.startDate, routine.timezone).day} {formatExamDateShort(routine.startDate, routine.timezone).month} {formatExamDateShort(routine.startDate, routine.timezone).year}</strong> তারিখে। প্রতিদিন পরীক্ষা শুরু <strong>{routine.examTimeLabel}</strong> (বাংলাদেশ সময়)।</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the exam time for this routine?</summary>
+          <div class="faq-answer">
+            <p>The exam starts at <strong>{routine.examTimeLabel} every day</strong> (Asia/Dhaka, UTC+6). The exam duration is mentioned on the question paper and admit card.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How can I see the routine for my department/subject?</summary>
+          <div class="faq-answer">
+            <p>Use the department selector above to choose your subject. You can also search by name. Tap <strong>Pin this department</strong> to save it on this device, and use <strong>Copy link</strong> to share the exact department routine URL.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where can I confirm the official National University exam routine?</summary>
+          <div class="faq-answer">
+            <p>Always confirm with the official National University notice/PDF. This page is an unofficial convenience view. Official source: <a href={SITE.officialLinks.nuNotices} target="_blank" rel="noopener noreferrer">nu.ac.bd recent notices</a>{routine.sources && routine.sources[0]?.url ? (<>, and the <a href={routine.sources[0].url} target="_blank" rel="noopener noreferrer">official routine PDF</a></>) : null}.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which departments/subjects are included?</summary>
+          <div class="faq-answer">
+            <p>This routine covers <strong>{routine.departments.length} departments/subjects</strong> across {groups.join(', ')} groups: {routine.departments.map((d) => d.name).join(', ')}.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>জাতীয় বিশ্ববিদ্যালয়ের {routine.yearLabelBn} পরীক্ষার রুটিন কোথায় দেখব?</summary>
+          <div class="faq-answer" lang="bn">
+            <p>এই পেজে আপনি {routine.titleBn} এর ডিপার্টমেন্টভিত্তিক রুটিন, তারিখ এবং লাইভ কাউন্টডাউন দেখতে পারবেন। অফিসিয়াল নোটিশের জন্য <a href={SITE.officialLinks.nuNotices} target="_blank" rel="noopener noreferrer">nu.ac.bd</a> দেখুন।</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="catalog-section" style="padding-left:0;padding-right:0;padding-top:24px;" aria-label="All departments in this routine">
+      <div class="catalog-head">
+        <div>
+          <h2 class="catalog-title">All departments</h2>
+          <p class="catalog-sub">Open a department page for a shareable, SEO-friendly routine link.</p>
+        </div>
+      </div>
+      <div class="dept-links-grid">
+        {routine.departments.map((d) => (
+          <a class={`dept-link-card${d.id === selectedDept.id ? ' active' : ''}`} href={getDepartmentPath(routine, d)} data-dept-id={d.id}>
+            <span class="dept-link-name">{d.name}</span>
+            <span class="dept-link-meta">{d.group} · {d.exams.length} exams</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Routine data for client-side interactivity -->
+<script type="application/json" id="routine-data" set:html={JSON.stringify({
+  routine,
+  selectedDeptId: selectedDept.id,
+  pageKind,
+  routinePath: getRoutinePath(routine),
+  siteUrl: (Astro.site?.toString().replace(/\/$/, '') || SITE.url),
+})}></script>
+
+<script src="../scripts/routine-page.js"></script>

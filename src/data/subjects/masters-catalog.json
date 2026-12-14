@@ -1,0 +1,41 @@
+{
+  "program": "masters",
+  "label": "Masters",
+  "labelBn": "মাস্টার্স",
+  "updated": "2026-12-14",
+  "sources": [
+    {
+      "label": "National University (NU) recent notices / exam routines",
+      "url": "https://www.nu.ac.bd/recent-notice.php"
+    }
+  ],
+  "notes": [
+    "National University Masters programs include: Masters Preliminary (MA/MSS/MSc/MBA/Music), Masters Final (MA/MSS/MSc/MBA/Music), and Masters (Professional) programs (e.g. MBA, MEd, LLM, etc.).",
+    "Masters routines vary by subject/college and session. Always confirm paper codes and dates against the official NU notice/PDF for the specific exam session.",
+    "When adding a Masters routine, use program 'masters-preliminary' or 'masters-final' and year 'preliminary' or 'final' (or the appropriate year label used by NU for that session)."
+  ],
+  "subjects": [
+    { "id": "bangla", "name": "Bangla", "nameBn": "বাংলা", "group": "MA", "program": "masters" },
+    { "id": "english", "name": "English", "nameBn": "ইংরেজি", "group": "MA", "program": "masters" },
+    { "id": "arabic", "name": "Arabic", "nameBn": "আরবি", "group": "MA", "program": "masters" },
+    { "id": "islamic-studies", "name": "Islamic Studies", "nameBn": "ইসলামী শিক্ষা", "group": "MA", "program": "masters" },
+    { "id": "islamic-history-culture", "name": "Islamic History & Culture", "nameBn": "ইসলামের ইতিহাস ও সংস্কৃতি", "group": "MA", "program": "masters" },
+    { "id": "philosophy", "name": "Philosophy", "nameBn": "দর্শন", "group": "MA", "program": "masters" },
+    { "id": "history", "name": "History", "nameBn": "ইতিহাস", "group": "MA", "program": "masters" },
+    { "id": "political-science", "name": "Political Science", "nameBn": "রাষ্ট্রবিজ্ঞান", "group": "MSS", "program": "masters" },
+    { "id": "sociology", "name": "Sociology", "nameBn": "সমাজবিজ্ঞান", "group": "MSS", "program": "masters" },
+    { "id": "social-work", "name": "Social Work", "nameBn": "সমাজকর্ম", "group": "MSS", "program": "masters" },
+    { "id": "economics", "name": "Economics", "nameBn": "অর্থনীতি", "group": "MSS", "program": "masters" },
+    { "id": "accounting", "name": "Accounting", "nameBn": "হিসাববিজ্ঞান", "group": "MBS", "program": "masters" },
+    { "id": "management", "name": "Management", "nameBn": "ব্যবস্থাপনা", "group": "MBS", "program": "masters" },
+    { "id": "marketing", "name": "Marketing", "nameBn": "মার্কেটিং", "group": "MBS", "program": "masters" },
+    { "id": "finance-banking", "name": "Finance & Banking", "nameBn": "ফিন্যান্স ও ব্যাংকিং", "group": "MBS", "program": "masters" },
+    { "id": "mathematics", "name": "Mathematics", "nameBn": "গণিত", "group": "MSc", "program": "masters" },
+    { "id": "physics", "name": "Physics", "nameBn": "পদার্থবিজ্ঞান", "group": "MSc", "program": "masters" },
+    { "id": "chemistry", "name": "Chemistry", "nameBn": "রসায়ন", "group": "MSc", "program": "masters" },
+    { "id": "botany", "name": "Botany", "nameBn": "উদ্ভিদবিজ্ঞান", "group": "MSc", "program": "masters" },
+    { "id": "zoology", "name": "Zoology", "nameBn": "প্রাণিবিদ্যা", "group": "MSc", "program": "masters" },
+    { "id": "geography-environment", "name": "Geography & Environment", "nameBn": "ভূগোল ও পরিবেশ", "group": "MSc", "program": "masters" },
+    { "id": "psychology", "name": "Psychology", "nameBn": "মনোবিজ্ঞান", "group": "MSc", "program": "masters" }
+  ]
+}
