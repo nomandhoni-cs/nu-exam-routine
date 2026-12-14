@@ -54,8 +54,8 @@ function examMetaLabel(exam: { title?: string | null; code: string }, dept: Depa
 
         <h1>{routine.programLabel} {routine.yearLabel} <span class="hl">Exam Routine {routine.session}</span></h1>
         <p class="hero-sub">
-          National University exam routine Bangladesh for <strong>{routine.title}</strong> — track every exam with a live countdown, see the full department-wise schedule, and pin your subject for next time.
-          <span lang="bn" style="display:block;margin-top:8px;color:#5A5A52;font-size:14px;">জাতীয় বিশ্ববিদ্যালয়ের {routine.yearLabelBn} পরীক্ষার রুটিন {routine.session} — আপনার ডিপার্টমেন্ট বেছে নিয়ে পিন করে রাখুন।</span>
+          National University exam routine Bangladesh for <strong>{routine.title}</strong>. Track every exam with a live countdown, see the full department-wise schedule, and pin your subject for next time.
+          <span lang="bn" style="display:block;margin-top:8px;color:#5A5A52;font-size:14px;">জাতীয় বিশ্ববিদ্যালয়ের {routine.yearLabelBn} পরীক্ষার রুটিন {routine.session}. আপনার ডিপার্টমেন্ট বেছে নিয়ে পিন করে রাখুন।</span>
         </p>
 
         <div class="hero-meta-row">
@@ -129,10 +129,10 @@ function examMetaLabel(exam: { title?: string | null; code: string }, dept: Depa
           <div style="min-width:0;">
             <span class="next-exam-note-label" id="nextLabel">Up next</span>
             <p class="next-exam-note-title" id="nextExamTitle">{firstExam ? examTitle(firstExam, selectedDept) : 'No exams'}</p>
-            <p class="next-exam-note-meta" id="nextExamMeta">{firstExam ? `Code: ${firstExam.code} · ${routine.examTimeLabel} (BD)` : '—'}</p>
+            <p class="next-exam-note-meta" id="nextExamMeta">{firstExam ? `Code: ${firstExam.code} · ${routine.examTimeLabel} (BD)` : '--'}</p>
           </div>
           <div class="next-exam-date-pill" id="nextExamDatePill">
-            {firstExamDate ? (<>{parseInt(firstExamDate.day, 10)} {firstExamDate.month} {firstExamDate.year}<br />{firstExamDate.weekday}</>) : '—'}
+            {firstExamDate ? (<>{parseInt(firstExamDate.day, 10)} {firstExamDate.month} {firstExamDate.year}<br />{firstExamDate.weekday}</>) : '--'}
           </div>
         </div>
       </div>
@@ -229,7 +229,7 @@ function examMetaLabel(exam: { title?: string | null; code: string }, dept: Depa
       <div class="stats-row">
         <div class="stat-card highlight">
           <span class="stat-label">Next exam</span>
-          <p class="stat-value" id="statNextDate">{firstExamDate ? `${parseInt(firstExamDate.day, 10)} ${firstExamDate.month} ${firstExamDate.year}` : '—'}</p>
+          <p class="stat-value" id="statNextDate">{firstExamDate ? `${parseInt(firstExamDate.day, 10)} ${firstExamDate.month} ${firstExamDate.year}` : '--'}</p>
           <p class="stat-note" id="statNextName">{firstExam ? examTitle(firstExam, selectedDept) : 'No upcoming exams'}</p>
         </div>
         <div class="stat-card">
@@ -306,7 +306,7 @@ function examMetaLabel(exam: { title?: string | null; code: string }, dept: Depa
               </div>
               <div class="exam-countdown">
                 <span class="exam-countdown-label">Time remaining</span>
-                <span class="exam-countdown-value" data-countdown-value={index}>—</span>
+                <span class="exam-countdown-value" data-countdown-value={index}>--</span>
                 <span class="exam-countdown-sub" data-countdown-sub={index}>{d.day} {d.month} {d.year}</span>
               </div>
             </article>

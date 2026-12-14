@@ -256,7 +256,7 @@
         '</div>' +
         '<div class="exam-countdown">' +
           '<span class="exam-countdown-label">' + (isDone ? 'Status' : 'Time remaining') + '</span>' +
-          '<span class="exam-countdown-value" data-countdown-value="' + index + '">—</span>' +
+          '<span class="exam-countdown-value" data-countdown-value="' + index + '">--</span>' +
           '<span class="exam-countdown-sub" data-countdown-sub="' + index + '">' + escapeHtml(formatDateLong(exam.date)) + '</span>' +
         '</div>' +
       '</article>';
@@ -326,7 +326,7 @@
     }
 
     syncUrl(dept.id, 'replace');
-    document.title = dept.name + ' — ' + routine.programLabel + ' ' + routine.yearLabel + ' Exam Routine ' + routine.session + ' | NU Exam Routine';
+    document.title = dept.name + ' - ' + routine.programLabel + ' ' + routine.yearLabel + ' Exam Routine ' + routine.session + ' | NU Exam Routine';
 
     let sig = dept.id + '|';
     for (let i = 0; i < dept.exams.length; i++) {
@@ -408,7 +408,7 @@
       setText('nextExamMeta', 'This department has no remaining exams in this routine.');
       const pill = $('nextExamDatePill');
       if (pill) pill.innerHTML = 'All done';
-      setText('statNextDate', '—');
+      setText('statNextDate', '--');
       setText('statNextName', 'All exams completed');
       setText('statTimeLeft', 'Done');
       setText('statTimeLeftNote', 'No remaining exams');

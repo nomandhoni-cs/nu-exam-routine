@@ -67,6 +67,13 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      // Allow E2B preview hosts (and localhost) for dev/preview.
+      allowedHosts: ['.e2b.app', 'localhost', '127.0.0.1'],
+    },
+    preview: {
+      allowedHosts: ['.e2b.app', 'localhost', '127.0.0.1'],
+    },
   },
 
   build: {

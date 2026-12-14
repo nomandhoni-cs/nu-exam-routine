@@ -1,4 +1,4 @@
-# NU Exam Routine — Workflow & Data Guide
+# NU Exam Routine: Workflow & Data Guide
 
 This repo is a static Astro site that generates National University (NU) Bangladesh exam routine pages from JSON data.
 

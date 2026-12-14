@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "National University (Bangladesh) exam routine finder — Honours, Degree, Masters. Built with Astro.",
+  "description": "National University (Bangladesh) exam routine finder for Honours, Degree, and Masters. Built with Astro.",
   "scripts": {
     "dev": "astro dev --host 0.0.0.0 --port 4321",
     "build": "astro build",

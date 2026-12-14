@@ -9,11 +9,11 @@
       "url": "https://www.nu.ac.bd/recent-notice.php"
     },
     {
-      "label": "NU Degree 1st Year Routine 2026 (exam code 1101) — subject codes verified from published routine",
+      "label": "NU Degree 1st Year Routine 2026 (exam code 1101): subject codes verified from published routine",
       "url": "https://nuinfo.bd/degree-1st-year-routine/"
     },
     {
-      "label": "NU Degree 2nd Year Routine 2025 (exam code 1102) — subject codes verified from published routine",
+      "label": "NU Degree 2nd Year Routine 2025 (exam code 1102): subject codes verified from published routine",
       "url": "https://students.bd/en/notice/nu-degree-pass-2nd-year-exam-routine-2025-2026"
     },
     {
@@ -24,7 +24,7 @@
   "notes": [
     "Degree (Pass) is a 3-year program under National University (BA, BSS, BSc, BBS, B Music, B Sports).",
     "Subject codes follow the pattern: 1st digit = year (1=1st year, 2=2nd year, 3=3rd year), middle digits = subject area, last digits = paper number (odd/even for 1st/2nd paper etc.).",
-    "Compulsory subjects: 1st year — History of the Emergence of Independent Bangladesh (111501); 2nd year — Bangla National Language (131001) / Alternative (131003); 3rd year — English (compulsory). (Verify per session notice.)",
+    "Compulsory subjects: 1st year: History of the Emergence of Independent Bangladesh (111501); 2nd year: Bangla National Language (131001) / Alternative (131003); 3rd year: English (compulsory). (Verify per session notice.)",
     "This catalog is a reference for building routine JSON files. Always confirm codes against the official NU notice/PDF for the specific exam session."
   ],
   "subjects": [

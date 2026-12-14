@@ -1,7 +1,7 @@
 {
-  "name": "NU Exam Routine — National University Bangladesh",
+  "name": "NU Exam Routine - National University Bangladesh",
   "short_name": "NU Routine",
-  "description": "National University Bangladesh exam routine finder with live countdown. Honours, Degree, Masters — জাতীয় বিশ্ববিদ্যালয়ের পরীক্ষার রুটিন।",
+  "description": "National University Bangladesh exam routine finder with live countdown. Honours, Degree, Masters. জাতীয় বিশ্ববিদ্যালয়ের পরীক্ষার রুটিন।",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

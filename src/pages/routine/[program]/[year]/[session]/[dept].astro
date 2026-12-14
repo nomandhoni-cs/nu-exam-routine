@@ -29,7 +29,7 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') || SITE.url;
 const canonical = new URL(getDepartmentPath(routine, dept), siteUrl).toString();
 const routineUrl = new URL(getRoutinePath(routine), siteUrl).toString();
 
-const title = `${dept.name} — ${routine.title}`;
+const title = `${dept.name} - ${routine.title}`;
 const description = `${dept.name} (${dept.group}) ${routine.programLabel} ${routine.yearLabel} exam routine ${routine.session}. ${dept.exams.length} exams from ${routineDateRangeLabel(routine)}, ${routine.examTimeLabel} daily (Bangladesh time). ${dept.nameBn} পরীক্ষার রুটিন।`;
 const keywords = getDepartmentKeywords(routine, dept);
 const ogImage = getDepartmentOgPath(routine, dept);
@@ -109,7 +109,7 @@ const jsonLd = [
   },
   ...exams.map((exam) => ({
     '@type': 'Event',
-    name: `${exam.title || dept.name} (${exam.code}) — ${routine.title}`,
+    name: `${exam.title || dept.name} (${exam.code}) - ${routine.title}`,
     startDate: `${exam.date}T${routine.examTime}:00${routine.timezoneOffset}`,
     endDate: `${exam.date}T${String((parseInt(routine.examTime.split(':')[0], 10) + (routine.examDurationHours || 4)) % 24).padStart(2, '0')}:${routine.examTime.split(':')[1] || '00'}:00${routine.timezoneOffset}`,
     eventStatus: 'https://schema.org/EventScheduled',
@@ -127,7 +127,7 @@ const jsonLd = [
       name: 'National University, Bangladesh',
       url: SITE.officialLinks.nuHome,
     },
-    description: `${exam.title || dept.name} (${dept.name}, ${dept.group}) — ${routine.title}. Exam code: ${exam.code}. Time: ${routine.examTimeLabel} (${routine.timezone}).`,
+    description: `${exam.title || dept.name} (${dept.name}, ${dept.group}) - ${routine.title}. Exam code: ${exam.code}. Time: ${routine.examTimeLabel} (${routine.timezone}).`,
     url: canonical,
   })),
 ];

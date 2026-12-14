@@ -72,7 +72,7 @@ export function formatExamDateShort(isoDate: string, timezone = 'Asia/Dhaka'): {
 export function routineDateRangeLabel(routine: Routine): string {
   const s = formatExamDateShort(routine.startDate, routine.timezone);
   const e = formatExamDateShort(routine.endDate, routine.timezone);
-  return `${s.day} ${s.month} ${s.year} – ${e.day} ${e.month} ${e.year}`;
+  return `${s.day} ${s.month} ${s.year} to ${e.day} ${e.month} ${e.year}`;
 }
 
 export function getExamTitle(exam: { title?: string | null; code: string }, dept: Department): string {

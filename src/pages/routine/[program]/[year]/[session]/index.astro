@@ -26,7 +26,7 @@ const defaultDept = getDefaultDept(routine);
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || SITE.url;
 const canonical = new URL(getRoutinePath(routine), siteUrl).toString();
 
-const title = `${routine.title} — National University Exam Routine Bangladesh`;
+const title = `${routine.title} - National University Exam Routine Bangladesh`;
 const description = `${routine.title} (${routineDateRangeLabel(routine)}). See department-wise exam dates, live countdown, and shareable routine links for ${routine.departments.length} departments. ${routine.titleBn}।`;
 const keywords = getRoutineKeywords(routine);
 const ogImage = getRoutineOgPath(routine);

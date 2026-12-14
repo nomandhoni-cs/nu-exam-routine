@@ -2,7 +2,7 @@
  * Cloudflare deployment configuration (static assets).
  *
  * This project builds to static HTML/CSS/JS (Astro output: 'static'),
- * so no Worker runtime is needed — Cloudflare serves the dist/ folder directly.
+ * so no Worker runtime is needed. Cloudflare serves the dist/ folder directly.
  *
  * Deploy options:
  *   1. Cloudflare Pages dashboard: connect the repo, set build command `npm run build`

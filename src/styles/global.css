@@ -2,7 +2,7 @@
 
 /*
  * ==========================================================
- *  NU EXAM ROUTINE — THEME (single source of truth)
+ *  NU EXAM ROUTINE: THEME (single source of truth)
  * ==========================================================
  *  Edit colors, fonts, borders, and shadows here.
  *  Tailwind utilities are generated from the @theme block.
@@ -1477,7 +1477,7 @@
         bottom: 190px;
       }
       .page-wrap {
-        padding: 16px 14px 40px;
+        padding: 16px 16px 40px;
       }
       .hero-left {
         padding: 22px 18px;
@@ -1950,10 +1950,12 @@
 @media (max-width: 700px) {
   .catalog-grid { grid-template-columns: 1fr; }
   .info-grid { grid-template-columns: 1fr; }
-  .home-hero-inner { padding: 22px 18px; }
-  .breadcrumbs { padding: 0 14px; }
-  .catalog-section { padding: 22px 14px 0; }
-  .home-hero { padding: 20px 14px 0; }
+  .home-hero-inner { padding: 20px 16px; }
+  .breadcrumbs { padding: 0 16px; }
+  .catalog-section { padding: 22px 16px 0; }
+  .home-hero { padding: 20px 16px 0; }
+  .footer { padding: 20px 16px 24px; }
+  .footer-bottom { padding: 0 16px 22px; }
 }
 
 @media print {
@@ -2007,8 +2009,12 @@
 }
 .footer-credit a:hover { color: var(--ink); }
 .footer-credit-sep { color: var(--ink-faint); }
-@media (max-width: 700px) {
-  .footer-bottom { padding: 0 14px 22px; }
+
+
+/* When catalog-section is nested inside page-wrap, avoid double horizontal padding */
+.page-wrap .catalog-section {
+  padding-left: 0;
+  padding-right: 0;
 }
 
 /* Department link grid (internal links / SEO) */
